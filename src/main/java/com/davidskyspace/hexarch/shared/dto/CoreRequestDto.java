@@ -8,11 +8,10 @@ import java.util.Map;
  * plus an open {@code meta} bag (request id, client IP, ...) for future cross-cutting
  * request metadata.
  *
- * <p>The User/Product example endpoints in this template bind their request DTOs
- * directly (the more common Spring idiom for {@code @RequestBody}) rather than wrapping
- * every body in this envelope, but the type is kept here — matching the spec's package
- * layout — for teams that want the NestJS template's explicit payload/meta envelope on
- * a given endpoint.
+ * <p>The User/Product example endpoints bind their request DTOs directly (the more
+ * common Spring idiom for {@code @RequestBody}) rather than wrapping every body in
+ * this envelope. The type stays here, matching the spec's package layout, for teams
+ * that want the NestJS template's explicit payload/meta envelope on a given endpoint.
  *
  * @param payload the actual request body
  * @param meta    optional request metadata, {@code null} if not supplied

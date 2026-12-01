@@ -4,29 +4,19 @@
 
 ## Creating a new project from this template
 
-This repository is itself a Maven Archetype, rooted at `archetype/`.
+Two options; both are described in full in the [README](../README.md#creating-a-new-project-from-this-template).
 
-### The one-command way
+### Shell script
 
 ```
 git clone <this-repo-url>
 cd java-hex-arch-template
-./create-project.sh com.yourcompany your-service com.yourcompany.yourservice
+scripts/new-project.sh ../your-service com.yourcompany.yourservice your-service
 ```
 
-`create-project.sh` installs the archetype into your local Maven repository (idempotent) and then calls `mvn archetype:generate` with the right coordinates.
+This renames the base Java package, Maven `artifactId`/`groupId`, the Spring Boot application class, and the default database name in one pass. Pass `--dry-run` first to preview. The result is a complete, independent project: `cd ../your-service && mvn test` passes immediately under your coordinates.
 
-| Argument | Controls |
-|---|---|
-| `groupId` | the generated project's Maven `groupId` |
-| `artifactId` | the generated project's Maven `artifactId`, jar name, `spring.application.name`, and log file name |
-| `package` | the generated project's Java base package: every `.java` file under `src/main` and `src/test` gets this package instead of `com.davidskyspace.hexarch` |
-| `outputDir` (optional, 4th arg) | where to create `<artifactId>/`, defaults to the current directory |
-| `version` (optional, 5th arg) | the generated project's initial Maven version, defaults to `0.1.0-SNAPSHOT` |
-
-This produces a `your-service/` directory that's a complete, independent project: `cd your-service && mvn test` passes immediately, same layering, under your coordinates.
-
-### The manual way
+### Maven archetype
 
 ```
 cd java-hex-arch-template/archetype
@@ -44,9 +34,7 @@ mvn archetype:generate \
   -DinteractiveMode=false
 ```
 
-### Updating the archetype
-
-`mvn archetype:generate` resolves the archetype from your local Maven repository, not from the checkout directly — re-run `mvn install` inside `archetype/` after pulling template changes (`create-project.sh` does this for you automatically on every run).
+`mvn archetype:generate` resolves the archetype from your local Maven repository, not from the checkout directly, so re-run `mvn install` inside `archetype/` after pulling template changes.
 
 ## Configuration reference
 
@@ -75,7 +63,7 @@ mvn spring-boot:run
 SPRING_PROFILES_ACTIVE=postgres DB_HOST=localhost DB_PORT=5432 DB_NAME=hexarch DB_USERNAME=hexarch DB_PASSWORD=hexarch mvn spring-boot:run
 ```
 
-`SPRING_PROFILES_ACTIVE` picks both which `@Bean` in `DataSourceFactory` runs and which `spring.config.activate.on-profile` block in `application.yml` supplies connection defaults — the two are meant to be edited together.
+`SPRING_PROFILES_ACTIVE` picks both which `@Bean` in `DataSourceFactory` runs and which `spring.config.activate.on-profile` block in `application.yml` supplies connection defaults; the two are meant to be edited together.
 
 ## Running with Docker Compose
 
@@ -116,4 +104,4 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)   # macOS
 
 **`mvn test -Dgroups=integration` hangs or fails immediately.** That test run needs a Docker daemon (Testcontainers pulls and starts real MySQL/PostgreSQL containers). Confirm `docker ps` works before blaming the test.
 
-**App starts but every request to a `postgres`/`mysql` profile fails with a driver or connection error.** Confirm the active profile matches a database that's actually reachable — `SPRING_PROFILES_ACTIVE` and the `DB_*` variables have to agree with each other and with what's actually running.
+**App starts but every request to a `postgres`/`mysql` profile fails with a driver or connection error.** Confirm the active profile matches a database that's actually reachable. `SPRING_PROFILES_ACTIVE` and the `DB_*` variables have to agree with each other and with what's actually running.

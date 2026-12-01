@@ -15,8 +15,9 @@ import ${package}.user.infrastructure.repository.UserJpaRepository;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * {@code @DataJpaTest} boots only the JPA slice against embedded H2, no web layer, no
- * full {@code ApplicationContext} — the persistence-layer test tier (spec section 6).
+ * {@code @DataJpaTest} boots only the JPA slice against embedded H2: no web layer, no
+ * full {@code ApplicationContext}. This is the persistence-layer test tier (spec
+ * section 6).
  */
 @DataJpaTest
 class UserRepositoryAdapterTest {

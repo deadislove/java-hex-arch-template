@@ -2,10 +2,10 @@
 
 A Spring Boot starting point for new projects: **Hexagonal Architecture
 (Ports & Adapters)** blended with Onion Architecture ideas, where **each
-domain is the unit of layering** — `user` and `product` each carry their own
+domain is the unit of layering**. `user` and `product` each carry their own
 complete `domain` / `application` / `infrastructure` stack, instead of one
 shared layering around the whole project. Java counterpart to a NestJS
-hexagonal-architecture template — see `specs/future/spec_initial.md` for the
+hexagonal-architecture template; see `specs/future/spec_initial.md` for the
 design rationale.
 
 Good fit for multi-domain projects where you want clear boundaries between
@@ -14,26 +14,26 @@ service later without untangling shared layers first.
 
 ## Design Principles
 
-- **Domain is the unit of layering, not the project** — `product/domain`,
-  `product/application`, `product/infrastructure` are self-contained;
+- **Domain is the unit of layering, not the project.** `product/domain`,
+  `product/application`, `product/infrastructure` are self-contained, and
   `user` has its own identical trio. This is the one thing this template
   does differently from `java-clean-arch-template`, which wraps one
   `domain`/`application`/`infrastructure` split around the entire project.
-- **Port / Adapter** — `domain/port/*Port.java` defines the contract (e.g.
-  `ProductRepositoryPort extends Repository<ProductEntity>`);
+- **Port / Adapter:** `domain/port/*Port.java` defines the contract (e.g.
+  `ProductRepositoryPort extends Repository<ProductEntity>`), and
   `infrastructure/adapter/*Adapter.java` implements it and is injected into
   the domain's `@Service` by type, Spring-style (no manual DI tokens).
-- **Domain entity vs. JPA entity** — `domain/entity/ProductEntity.java` is a
-  plain POJO with no persistence annotations; `infrastructure/entity/ProductJpaEntity.java`
+- **Domain entity vs. JPA entity.** `domain/entity/ProductEntity.java` is a
+  plain POJO with no persistence annotations, while `infrastructure/entity/ProductJpaEntity.java`
   carries `@Entity`/`@Table`/`@Column`. A dedicated mapper converts between
   them so JPA never leaks into the domain layer.
-- **Application service replaces use-case classes** — one `@Service` per
+- **Application service replaces use-case classes.** One `@Service` per
   domain (`ProductService`, `UserService`) holds every operation for that
   domain, rather than one class per use case.
-- **Cross-domain calls go through the other domain's `@Service`** — e.g.
-  `ProductService.userWithProduct(...)` injects `UserService` directly (see
-  `ProductController`'s `POST /api/products/user-with-product/{userId}`),
-  not through the other domain's port/repository or an event bus.
+- **Cross-domain calls go through the other domain's `@Service`.** For
+  example, `ProductService.userWithProduct(...)` injects `UserService`
+  directly (see `ProductController`'s `POST /api/products/user-with-product/{userId}`)
+  instead of going through the other domain's port/repository or an event bus.
 
 ## Project Structure
 
@@ -66,9 +66,9 @@ User/Product domain model.
 
 ## Creating a New Project From This Template
 
-Two ways to do this — a shell script, or a standard Maven archetype.
+Two ways to do this: a shell script, or a standard Maven archetype.
 
-**Shell script** (more thorough renaming — PascalCase class name, DB name in
+**Shell script** (more thorough renaming: PascalCase class name, DB name in
 Docker Compose too):
 
 ```bash
@@ -82,7 +82,7 @@ Pass `--dry-run` to preview the changes first. The generated project drops
 `specs/`, `scripts/`, and `archetype/` (template-authoring-only) but keeps
 `.github/` (CI, CodeQL, Dependabot) and `docs/`.
 
-**Maven archetype** (standard `mvn archetype:generate` workflow — install it
+**Maven archetype** (standard `mvn archetype:generate` workflow; install it
 locally once, then generate):
 
 ```bash
@@ -170,16 +170,16 @@ mvn test       # unit tests + e2e tests (h2 profile)
 mvn verify     # also runs Testcontainers integration tests for mysql/postgres (needs Docker)
 ```
 
-- `HexArchApplicationTests` — Spring context smoke test
-- `UserServiceTest` / `ProductServiceTest` — Mockito unit tests against the
-  `*RepositoryPort` interfaces, no Spring context
-- `UserRepositoryAdapterTest` / `ProductRepositoryAdapterTest` — persistence
-  tests for each domain's adapter against the JPA repository
-- `UserControllerE2ETest` / `ProductControllerE2ETest` — `@SpringBootTest`
-  end-to-end tests over the full controller → service → repository chain
-- `MysqlDataSourceIntegrationTest` / `PostgresDataSourceIntegrationTest` —
-  spin up real MySQL/PostgreSQL containers via Testcontainers and verify
-  `DataSourceFactory` actually connects and persists data
+- `HexArchApplicationTests`: Spring context smoke test.
+- `UserServiceTest` / `ProductServiceTest`: Mockito unit tests against the
+  `*RepositoryPort` interfaces, no Spring context.
+- `UserRepositoryAdapterTest` / `ProductRepositoryAdapterTest`: persistence
+  tests for each domain's adapter against the JPA repository.
+- `UserControllerE2ETest` / `ProductControllerE2ETest`: `@SpringBootTest`
+  end-to-end tests over the full controller → service → repository chain.
+- `MysqlDataSourceIntegrationTest` / `PostgresDataSourceIntegrationTest` spin
+  up real MySQL/PostgreSQL containers via Testcontainers and verify
+  `DataSourceFactory` actually connects and persists data.
 
 ## License
 

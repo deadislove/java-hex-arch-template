@@ -21,12 +21,9 @@ import com.davidskyspace.hexarch.shared.logger.LoggerService;
 import com.davidskyspace.hexarch.user.application.UserService;
 
 /**
- * Application service for the Product domain, equivalent to the NestJS template's
- * {@code products/application/product.service.ts}. Demonstrates the cross-domain call
- * the spec calls out in section 3.2: {@link #userWithProduct} injects {@link UserService}
- * directly — another domain's application service — rather than going through an
- * event bus or API gateway, exactly as {@code ProductModule.register()} importing
- * {@code UserModule.register()} does in the NestJS version.
+ * Application service for the Product domain. {@link #userWithProduct} is the
+ * template's one cross-domain call: it injects {@link UserService} directly instead of
+ * going through an event bus or gateway (spec section 3.2).
  */
 @Service
 public class ProductService {
@@ -60,10 +57,8 @@ public class ProductService {
     }
 
     /**
-     * Mirrors the NestJS template's {@code ProductService.findAll(id = 0)}: {@code id
-     * == 0} (or {@code null}) returns every product, any other id returns a single
-     * product. Kept as {@code Object} for the same reason as
-     * {@code UserService.findAll} — see that method's Javadoc.
+     * {@code id == 0} (or {@code null}) returns every product; any other id returns
+     * one. Returns {@code Object} for the same reason as {@code UserService.findAll}.
      */
     public Object findAll(Long id) {
         if (id == null || id == 0L) {
@@ -87,10 +82,9 @@ public class ProductService {
     }
 
     /**
-     * Worked example of a cross-domain call (spec section 3.2): looks up a user via
-     * the injected {@link UserService}, combines it with the product catalog, and
-     * returns both in one response, without either domain importing the other's
-     * entities or repositories directly.
+     * Looks up a user via {@link UserService} and the product catalog via this
+     * domain's own port, then returns both. Neither domain imports the other's
+     * entities or repositories to do it.
      */
     public UserWithProductResponseDto userWithProduct(UserWithProductRequestDto dto) {
         logger.log("User with product function input: " + dto.getId());

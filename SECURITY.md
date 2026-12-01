@@ -30,6 +30,6 @@ credited in the release notes.
 ## Scope Notes
 
 As a starter template, this project intentionally ships without
-authentication/authorization (Spring Security) — see
+authentication/authorization (Spring Security); see
 `specs/future/spec_initial.md` section 7. Do not deploy it as-is to handle
 real user data without adding an auth layer appropriate to your use case.

@@ -17,7 +17,7 @@ import ${package}.shared.core.Result;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * {@code @DataJpaTest} boots only the JPA slice against embedded H2 — the
+ * {@code @DataJpaTest} boots only the JPA slice against embedded H2. This is the
  * persistence-layer test tier (spec section 6).
  */
 @DataJpaTest

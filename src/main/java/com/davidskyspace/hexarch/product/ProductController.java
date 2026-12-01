@@ -74,8 +74,8 @@ public class ProductController {
     }
 
     /**
-     * Worked example of the cross-domain call from spec section 3.2: equivalent to the
-     * NestJS template's {@code POST /product/userwithproduct/:userId}.
+     * Exercises the cross-domain call from spec section 3.2. Equivalent to the NestJS
+     * template's {@code POST /product/userwithproduct/:userId}.
      */
     @PostMapping("/user-with-product/{userId}")
     public UserWithProductResponseDto getProductWithUser(@PathVariable Long userId,

@@ -21,7 +21,7 @@ Open an issue with:
 - A clear, descriptive title
 - Steps to reproduce
 - Expected vs. actual behavior
-- Environment details (Java version, build profile used — `h2`/`mysql`/`postgres`)
+- Environment details (Java version, build profile used: `h2`/`mysql`/`postgres`)
 
 ### Suggesting Enhancements
 
@@ -29,7 +29,7 @@ Open an issue describing the use case and why it fits this template's
 Hexagonal/Ports-and-Adapters positioning (see sections 1–3 of the spec).
 Proposals that collapse the per-domain `domain`/`application`/
 `infrastructure` split (e.g. toward a flat Modular Monolith style) are
-likely out of scope — that's what the Modular Monolith template sibling is
+likely out of scope; that's what the Modular Monolith template sibling is
 for.
 
 ### Pull Requests

@@ -16,7 +16,7 @@ import com.davidskyspace.hexarch.user.infrastructure.repository.UserJpaRepositor
  * Adapter implementing {@link UserRepositoryPort} on top of Spring Data JPA, equivalent
  * to the NestJS template's {@code users/infra/typeorm/repositories/user-typeorm.repository.ts}
  * ({@code UserTypeOrmRepository}). Spring injects this by type wherever
- * {@code UserRepositoryPort} is requested (spec section 3.1) — no DI token string
+ * {@code UserRepositoryPort} is requested (spec section 3.1); no DI token string is
  * needed, unlike the NestJS version's {@code @Inject('IUserRepositoryPort')}.
  */
 @Component

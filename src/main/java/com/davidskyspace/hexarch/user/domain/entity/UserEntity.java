@@ -2,9 +2,9 @@ package com.davidskyspace.hexarch.user.domain.entity;
 
 /**
  * Pure business entity: plain POJO, no JPA/Spring annotations. Equivalent to the
- * NestJS template's {@code users/domain/entities/user.entity.ts}. Kept deliberately
- * small (spec section 2's worked example): an account identifier, nothing else — no
- * password/credential handling, no roles (see {@code docs/domain.md}).
+ * NestJS template's {@code users/domain/entities/user.entity.ts}. Kept small on
+ * purpose: an account identifier, nothing else. No password/credential handling, no
+ * roles (see {@code docs/domain.md}).
  */
 public class UserEntity {
 

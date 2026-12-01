@@ -17,11 +17,8 @@ import ${package}.user.domain.entity.UserEntity;
 import ${package}.user.domain.port.UserRepositoryPort;
 
 /**
- * Application service for the User domain, equivalent to the NestJS template's
- * {@code users/application/user.service.ts}. A single {@code @Service} carries every
- * operation rather than one use-case class per operation (spec section 3.2) — the
- * design choice that most distinguishes this architecture from
- * {@code java-clean-arch-template}.
+ * Application service for the User domain. One {@code @Service} carries every
+ * operation here, rather than a use-case class per operation (spec section 3.2).
  */
 @Service
 public class UserService {
@@ -50,13 +47,11 @@ public class UserService {
     }
 
     /**
-     * Mirrors the NestJS template's {@code UserService.findAll(id = 0)}, whose return
-     * type is the TypeScript union {@code UserResponseModel | UserResponseModel[]}:
-     * {@code id == 0} (or {@code null}) returns every user, any other id returns a
-     * single user. {@code ProductService.userWithProduct} calls this directly (spec
-     * section 3.2) exactly as the NestJS version does, so the ambiguous return type is
-     * kept here as {@code Object} rather than forcing an artificial Java-only shape
-     * onto a cross-domain call the spec defines in terms of the NestJS behavior.
+     * {@code id == 0} (or {@code null}) returns every user; any other id returns one.
+     * The NestJS template types this return as a {@code UserResponseModel |
+     * UserResponseModel[]} union, which Java has no equivalent for, so it's kept here
+     * as {@code Object} rather than forcing an artificial shape onto
+     * {@code ProductService.userWithProduct}'s cross-domain call (spec section 3.2).
      */
     public Object findAll(Long id) {
         if (id == null || id == 0L) {
